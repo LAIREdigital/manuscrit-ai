@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAIRE Toolkit for Clients</title>
+  <meta name="description" content="Tools LAIRE clients get as part of working with us.">
+  <meta name="theme-color" content="#3D3642">
+  <link rel="icon" type="image/png" href="../toolkit/img/a-mark.png">
+  <link rel="stylesheet" href="../toolkit/toolkit.css?v=202612091200">
+</head>
+<body>
+  <header class="split">
+    <div class="split-copy hero">
+      <div class="topline">
+        <a href="https://www.lairedigital.com/"><img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE"></a>
+      </div>
+      <div class="hero-body">
+        <p class="eyebrow">LAIRE Toolkit for Clients</p>
+        <h1>Tools that come with working with LAIRE.</h1>
+        <p class="lead">Video, HubSpot audits and more, set up and run by the LAIRE team for your business.</p>
+        <p class="small" id="count"></p>
+        <a class="btn" href="#tools">See the tools</a>
+      </div>
+    </div>
+    <div class="split-photo mark-panel" aria-hidden="true"><img src="../toolkit/img/a-mark.png" alt=""></div>
+  </header>
+
+  <main>
+    <section class="section" id="tools">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The tools</p>
+          <h2>What you get</h2>
+        </div>
+        <div id="grid" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE" style="width:110px">
+      <p>Each tool keeps its own sign-in and its own data.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { TOOLS, forAudience } from "../toolkit/tools.js?v=202612091200";
+    import { card } from "../toolkit/cards.js?v=202612091200";
+    const list = forAudience(TOOLS, "clients");
+    document.getElementById("grid").innerHTML = list.map((t, i) => card(t, i, "../")).join("") || `<p class="empty">Nothing here yet.</p>`;
+    const live = list.filter((t) => t.status !== "soon").length;
+    document.getElementById("count").textContent = live ? `${live} tools ready now, more on the way.` : "First tools on the way.";
+  </script>
+</body>
+</html>

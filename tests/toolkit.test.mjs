@@ -38,3 +38,11 @@ test("links must be https or mailto", () => {
   assert.equal(safeLink("https://x.com"), "https://x.com");
   assert.equal(safeLink("mailto:a@b.co"), "mailto:a@b.co");
 });
+
+test("cards link relative tools from a subfolder", async () => {
+  const { card } = await import("../toolkit/cards.js");
+  const t = TOOLS.find((x) => x.name === "LAIRE Video");
+  assert.match(card(t, 0, "../"), /href="\.\.\/video\/"/);
+  assert.match(card(t, 0), /href="video\/"/);
+  assert.match(card(t, 0), /Powered by Vidyard/);
+});
