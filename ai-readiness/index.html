@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is Your HubSpot Ready for AI? | LAIRE</title>
+  <meta name="description" content="A 20 question self check for HubSpot and AI.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3D3642">
+  <link rel="icon" type="image/png" href="../toolkit/img/a-mark.png">
+  <link rel="stylesheet" href="../toolkit/toolkit.css?v=202612091300">
+</head>
+<body>
+  <header class="split">
+    <div class="split-copy hero">
+      <div class="topline">
+        <a href="../"><img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE"></a>
+        <a class="btn ghost" href="../">All tools</a>
+      </div>
+      <div class="hero-body">
+        <p class="eyebrow">AI Readiness Self Check</p>
+        <h1>Is your HubSpot ready for AI?</h1>
+        <p class="lead">Twenty yes or no questions across five areas. Takes about three minutes. You get a score, your weakest area and a next step.</p>
+        <a class="btn" href="#check">Start the check</a>
+      </div>
+    </div>
+    <div class="split-photo mark-panel" aria-hidden="true"><img src="../toolkit/img/a-mark.png" alt=""></div>
+  </header>
+
+  <main>
+    <section class="section" id="check">
+      <div class="wrap">
+        <div id="areas"></div>
+        <div class="row"><button class="btn" id="go">See my score</button><span class="small" id="left"></span></div>
+      </div>
+    </section>
+    <section class="section wash" id="out" hidden>
+      <div class="wrap">
+        <div class="verdict" id="res"></div>
+        <div class="stats" id="bars"></div>
+        <div class="row" style="margin-top:12px"><a class="btn" href="https://www.lairedigital.com/hubspot-lifeline" target="_blank" rel="noopener">Talk to LAIRE about next steps</a><button class="btn ghost-dark" id="again" type="button">Start over</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE" style="width:110px">
+      <p>Your answers stay in your browser. LAIRE does not see them unless you share them.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { AREAS, TOTAL, score } from "../toolkit/ai-readiness.js?v=202612091300";
+    const $ = (s) => document.querySelector(s);
+    const answers = new Array(TOTAL).fill(null);
+    let n = 0;
+    $("#areas").innerHTML = AREAS.map((a) => `<div class="area"><p class="eyebrow">${a.name}</p><div class="qs">` +
+      a.questions.map((q) => { const i = n++; return `<div class="q" id="q${i}"><span>${q}</span><span class="yn">
+        <button type="button" data-i="${i}" data-v="1">Yes</button><button type="button" data-i="${i}" data-v="0">No</button></span></div>`; }).join("") +
+      `</div></div>`).join("");
+    const left = () => { const c = answers.filter((x) => x === null).length; $("#left").textContent = c ? `${c} left to answer` : "All answered"; };
+    left();
+    $("#areas").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-i]"); if (!b) return;
+      const i = Number(b.dataset.i); answers[i] = b.dataset.v === "1";
+      b.parentElement.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+      $("#q" + i).classList.add("answered"); left();
+    });
+    $("#go").addEventListener("click", () => {
+      const first = answers.indexOf(null);
+      if (first !== -1) { $("#q" + first).scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const s = score(answers);
+      $("#res").className = "verdict" + (s.result.id === "audit" ? " hold" : "");
+      $("#res").innerHTML = `<div class="big">${s.yes}/${s.of}</div><div><div class="tagline">${s.result.title}</div><p style="margin:8px 0 0">${s.result.body} Weakest area: ${s.weakest.name}.</p></div>`;
+      $("#bars").innerHTML = s.areas.map((a) => `<div class="stat"><b>${a.yes}/${a.of}</b><span>${a.name}</span><div class="bar"><i style="width:${(a.yes / a.of) * 100}%"></i></div></div>`).join("");
+      $("#out").hidden = false; $("#out").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#again").addEventListener("click", () => location.reload());
+  </script>
+
+</body>
+</html>

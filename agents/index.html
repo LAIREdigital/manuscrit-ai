@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAIRE Agents</title>
+  <meta name="description" content="Agents and routines that take repeat work off the LAIRE team.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3D3642">
+  <link rel="icon" type="image/png" href="../toolkit/img/a-mark.png">
+  <link rel="stylesheet" href="../toolkit/toolkit.css?v=202612091300">
+</head>
+<body>
+  <header class="split">
+    <div class="split-copy hero">
+      <div class="topline">
+        <a href="../"><img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE"></a>
+        <a class="btn ghost" href="../">All tools</a>
+      </div>
+      <div class="hero-body">
+        <p class="eyebrow">LAIRE Agents</p>
+        <h1>Agents that take repeat work off the team.</h1>
+        <p class="lead">Each one fires on a trigger, does the job, and tells a person what it did. Pick one, copy the setup, and run it for your clients.</p>
+        <a class="btn" href="#list">See the agents</a>
+      </div>
+    </div>
+    <div class="split-photo mark-panel" aria-hidden="true"><img src="../toolkit/img/a-mark.png" alt=""></div>
+  </header>
+
+  <main>
+    <section class="section" id="list">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">The agents</p><h2>Running now</h2></div>
+        <div class="grid">
+<article class="tool agent" id="icp">
+      <div class="tool-top"><span class="status">Live</span></div>
+      <h3>ICP Qualifier</h3><p class="meta">Owner: LAIRE team</p>
+      <p class="blurb">Scores a new lead against a client ideal customer profile and writes a verdict with the reason, ready to paste in Slack.</p><p class="blurb"><b>How to use it:</b> Open the qualifier, fill in the client profile and the lead, press Check lead, copy the message. To run it on every new lead in HubSpot, follow the agent setup doc.</p>
+      <div class="row"><a class="btn sm" href="https://lairedigital.github.io/laire-agents/docs/" target="_blank" rel="noopener">Open</a><a class="btn sm ghost-dark" href="https://github.com/LAIREdigital/laire-agents/blob/main/docs/hubspot/icp-qualifier-agent.md" target="_blank" rel="noopener">HubSpot setup</a></div></article><article class="tool agent" id="prep">
+      <div class="tool-top"><span class="status">Live</span></div>
+      <h3>Call Prep and Debrief</h3><p class="meta">Owner: Chris</p>
+      <p class="blurb">The day before a client call it builds a prep brief. After the call it turns the transcript into a summary and next steps.</p><p class="blurb"><b>How to use it:</b> In Claude, run the connect-call-prep or assessment-call-prep skill for sales calls. For client calls, set up a scheduled task the day before each connect and a debrief when the transcript lands.</p>
+      </article><article class="tool agent" id="wrap">
+      <div class="tool-top"><span class="status">Live</span></div>
+      <h3>Weekly Client Wrap-up</h3><p class="meta">Owner: Kelsey</p>
+      <p class="blurb">Runs once a week per client, pulls the week's work and saves a client update as a Gmail draft for the AM to send.</p><p class="blurb"><b>How to use it:</b> Set it up as a scheduled task in Claude. Ask Kelsey for her prompt and point it at your client channels.</p>
+      </article><article class="tool agent" id="time">
+      <div class="tool-top"><span class="status">Live</span></div>
+      <h3>End of Day Time Tracking</h3><p class="meta">Owner: April</p>
+      <p class="blurb">Weekdays at 4:30 PM it lists the day's meetings and solo work in order, marks client or internal, and shows what is already logged in Accelo.</p><p class="blurb"><b>How to use it:</b> Set it up as a scheduled task in Claude. Sylvie suggests a second run at lunch.</p>
+      </article>
+        </div>
+      </div>
+    </section>
+    <section class="section dark">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Build your own</p><h2>Every agent follows the same five steps</h2></div>
+        <ol class="steps">
+          <li class="step"><span class="num">01</span><span>Plan: what decision does it change, who acts on it, what is the cost ceiling.</span></li>
+          <li class="step"><span class="num">02</span><span>Train: give it the client context, ICP, and past good and bad examples.</span></li>
+          <li class="step"><span class="num">03</span><span>Configure: thresholds, HubSpot properties, and the Slack channel it reports to.</span></li>
+          <li class="step"><span class="num">04</span><span>Test: compare its output with a person's on real cases before launch.</span></li>
+          <li class="step"><span class="num">05</span><span>Launch: dry run first, then one client, then roll out.</span></li>
+        </ol>
+        <p class="small">Full catalog of skills, prompts and scheduled tasks: <a href="https://claude.ai/artifact/P7QL9G3tJ9ppkL7UE9h7T5" target="_blank" rel="noopener" style="color:var(--turquoise)">AI Operations Inventory</a> (LAIRE sign-in).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE" style="width:110px">
+      <p>Agents run in Claude, HubSpot or the browser. Never paste client data into a public page.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
