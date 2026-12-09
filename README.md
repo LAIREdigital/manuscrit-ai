@@ -6,7 +6,9 @@ unless the author asks and approves.
 
 Live: https://toolkit.laire.ai/manuscrit/ (the toolkit homepage is https://toolkit.laire.ai, PIN gated)
 
-Repo layout: `index.html` and `toolkit/` are the LAIRE Toolkit homepage (edit `toolkit/tools.js` to add a tool). The app lives in `manuscrit/`. Same domain, so browser data carries over. Data from the old github.io address: https://lairedigital.github.io/laire-agents/docs/manuscrit-rescue.html
+Repo layout: `index.html` and `toolkit/` are the LAIRE Toolkit homepage (edit `toolkit/tools.js` to add a tool). The app lives in `manuscrit/`. Same domain, so browser data carries over. Each tool in `toolkit/tools.js` has `for: team | clients | both`, which drives the For the team / For clients switch.
+
+Partner wrappers: `video/` (LAIRE Video, powered by Vidyard) and `workflow-audit/` (LAIRE Workflow Audit, powered by Howly) are LAIRE branded pages around a partner product. Their settings live in `toolkit/partners.js`: the Vidyard Partner App `clientId` and library video UUIDs, and the Howly request and sample report links. Nothing secret goes there. Data from the old github.io address: https://lairedigital.github.io/laire-agents/docs/manuscrit-rescue.html
 
 ## What works today
 
