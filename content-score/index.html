@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#3D3642">
   <link rel="icon" type="image/png" href="../toolkit/img/a-mark.png">
-  <link rel="stylesheet" href="../toolkit/toolkit.css?v=202612091300">
+  <link rel="stylesheet" href="../toolkit/toolkit.css?v=202612091400">
 </head>
 <body>
   <header class="split">
@@ -33,7 +33,18 @@
         <div class="section-head"><p class="eyebrow">Step 1</p><h2>Paste the content</h2></div>
         <div class="field"><label for="type">Content type</label>
           <select id="type"><option>Blog</option><option>Webpage</option><option>Landing page</option><option>Email</option><option>Social post</option><option>Case study</option><option>Press release</option><option>Content offer</option></select></div>
-        <div class="field"><label for="text">Content</label><textarea id="text" placeholder="Paste the draft here"></textarea></div>
+        <div class="field"><label for="text">Content</label><textarea id="text" placeholder="Paste the draft here. For blogs, paste Markdown so headings and links are checked."></textarea></div>
+        <div id="seo-fields">
+          <p class="small" style="margin:0 0 12px"><b>Blogs:</b> fill in what the brief gives you and the SEO validator from the content-score skill runs too.</p>
+          <div class="grid" style="gap:0 20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+            <div class="field"><label for="kw">Primary keyword</label><input type="text" id="kw"></div>
+            <div class="field"><label for="slug">URL slug</label><input type="text" id="slug"></div>
+            <div class="field"><label for="mt">Meta title</label><input type="text" id="mt"></div>
+            <div class="field"><label for="md">Meta description</label><input type="text" id="md"></div>
+            <div class="field"><label for="tw">Target word count</label><input type="number" id="tw" min="0"></div>
+            <div class="field"><label for="dom">Client domain</label><input type="text" id="dom" placeholder="client.com"></div>
+          </div>
+        </div>
         <div class="row"><button class="btn" id="run">Check it</button><button class="btn ghost-dark" id="copy" type="button">Copy for the full Claude score</button><span class="small" id="copied"></span></div>
       </div>
     </section>
@@ -43,7 +54,8 @@
         <div class="section-head"><p class="eyebrow">Step 2</p><h2>What the scan found</h2></div>
         <div class="stats" id="stats"></div>
         <h3>Dealbreakers</h3><ul class="list" id="deal" style="margin:14px 0 30px"></ul>
-        <h3>Voice flags</h3><ul class="list" id="flags" style="margin-top:14px"></ul>
+        <h3>Voice flags</h3><ul class="list" id="flags" style="margin:14px 0 30px"></ul>
+        <div id="seo-out" hidden><h3>SEO validator <small id="seo-status"></small></h3><ul class="list" id="seo" style="margin-top:14px"></ul></div>
       </div>
     </section>
 
@@ -52,6 +64,7 @@
         <div class="section-head"><p class="eyebrow">Step 3</p><h2>Score the seven checks</h2>
           <p>0 to 100 each. Tick N/A when you have no brief or client context for that check: it drops out and the rest are reweighted.</p></div>
         <div class="dims" id="dims"></div>
+        <p class="small">Blog SEO checks feed the Asset check: a validator FAIL is a confirmed issue, per the content-score skill.</p>
         <div class="verdict" id="verdict"></div>
       </div>
     </section>
@@ -65,7 +78,8 @@
   </footer>
 
   <script type="module">
-    import { DIMENSIONS, analyze, overall } from "../toolkit/content-score.js?v=202612091300";
+    import { DIMENSIONS, analyze, overall } from "../toolkit/content-score.js?v=202612091400";
+    import { seoValidate } from "../toolkit/vendor/seo-validator.js?v=202612091400";
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     let found = null;
@@ -104,11 +118,24 @@
         ? s.issues.map((h) => `<li>${esc(h.label)}: <small>${esc(h.text)}</small></li>`).join("")
         : `<li class="ok">No AI tells found by the scan.</li>`;
       if (s.voiceScore !== null) $("#d-voice").value = s.voiceScore;
+      const isBlog = $("#type").value === "Blog";
+      $("#seo-out").hidden = !isBlog;
+      if (isBlog) {
+        const r = seoValidate({
+          article_markdown: $("#text").value, primary_keyword: $("#kw").value, meta_title: $("#mt").value,
+          meta_description: $("#md").value, slug: $("#slug").value, target_word_count: Number($("#tw").value) || 0,
+          internal_domains: $("#dom").value ? [$("#dom").value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "")] : [],
+        });
+        $("#seo-status").textContent = `(${r.status})`;
+        $("#seo").innerHTML = r.checks.map((c) => `<li class="${c.status === "pass" ? "ok" : ""}"><b>${c.status.toUpperCase()}</b> ${esc(c.message)}${c.status === "pass" ? "" : ` <small>${esc(c.fix_hint)}</small>`}</li>`).join("");
+      }
       $("#results").hidden = false; $("#dims-wrap").hidden = false;
       verdict();
       $("#results").scrollIntoView({ behavior: "smooth" });
     });
 
+    const seoToggle = () => { $("#seo-fields").hidden = $("#type").value !== "Blog"; };
+    $("#type").addEventListener("change", seoToggle); seoToggle();
     $("#copy").addEventListener("click", async () => {
       const prompt = `Score this ${$("#type").value.toLowerCase()} with /content-score.\n\n${$("#text").value}`;
       try { await navigator.clipboard.writeText(prompt); $("#copied").textContent = "Copied. Paste it in Claude inside the client project."; }

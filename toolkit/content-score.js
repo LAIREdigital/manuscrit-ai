@@ -1,7 +1,10 @@
 // LAIRE Content Score, browser version. Pure functions, no network.
-// Mirrors the /content-score Claude skill: 7 weighted dimensions, dealbreakers,
-// HOLD under 60. The automatic checks cover what a script can test (AI tells from
-// house-style.md, mechanics, readability). The reviewer scores the rest.
+// Sources, all from the team (laire-content-score and laire-content plugins):
+// - skills/content-score/SKILL.md: the 7 dimensions, weights, bands, dealbreakers, HOLD under 60,
+//   renormalizing when a dimension is Not Scoreable, and the Voice instant-tell bands.
+// - laire-content/shared/house-style.md: the AI-tell patterns and the pre-delivery checklist.
+// - skills/content-score/scripts/seo-validator.mjs: vendored as toolkit/vendor/seo-validator.js for blogs.
+// The automatic checks cover what a script can test. The reviewer scores the rest.
 
 export const DIMENSIONS = [
   { id: "objective", name: "Objective and task fulfillment", weight: 15, ask: "Did it do the job in the brief: topic, angle, keyword, sections, CTA?" },
@@ -38,6 +41,8 @@ const DEALBREAKERS = [
   [/\[(insert|add|tk|todo|placeholder)[^\]]*\]/gi, "Placeholder text"],
   [/\bTK\b/g, "Placeholder text (TK)"],
   [/lorem ipsum/gi, "Placeholder text (lorem ipsum)"],
+  [/\b(TBD|TODO|REPLACE ME)\b/g, "Placeholder text"],
+  [/\{\{[^}]+\}\}/g, "Placeholder text"],
 ];
 
 function hits(text, rules) {

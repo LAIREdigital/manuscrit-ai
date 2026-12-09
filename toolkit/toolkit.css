@@ -156,7 +156,7 @@ h3 { font-size: 24px; line-height: 1.25; }
 /* Tool pages: forms, stats and results */
 .field { display: grid; gap: 8px; margin-bottom: 18px; }
 .field label { font-weight: 700; font-size: 15px; }
-.field textarea, .field select, .field input[type="number"] {
+.field textarea, .field select, .field input[type="number"], .field input[type="text"] {
   width: 100%; font: 400 16px/1.5 var(--font); color: var(--midnight); background: var(--white);
   border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none;
 }

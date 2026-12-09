@@ -7,8 +7,8 @@
 // This page never reads or writes any tool's own storage (for example the manuscrit.* keys).
 // Everything here lives under the "laire.toolkit." prefix.
 
-import { TOOLS, forAudience } from "./tools.js?v=202612091300";
-import { card } from "./cards.js?v=202612091300";
+import { TOOLS, forAudience } from "./tools.js?v=202612091400";
+import { card } from "./cards.js?v=202612091400";
 
 const PIN_HASH = "422fe0e6128a73a02469c4c804464aaa003b23bbfb87e5f797399105b1c9f613";
 const UNLOCK_KEY = "laire.toolkit.unlocked";

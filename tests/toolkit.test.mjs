@@ -92,14 +92,38 @@ test("overall renormalizes, holds under 60 and on dealbreakers", () => {
   assert.equal(overall({}).score, null);
 });
 
-test("readiness has 20 questions in 5 areas and the outline's bands", () => {
+test("readiness follows the team's self-check doc", () => {
   assert.equal(TOTAL, 20);
-  assert.equal(AREAS.length, 5);
+  assert.deepEqual(AREAS.map((a) => a.id), ["contact_data", "pipeline_deals", "workflows", "governance", "team_adoption"]);
+  assert.equal(AREAS[0].questions[0], "Do you merge duplicate contacts at least monthly?");
+  assert.equal(AREAS[4].questions[3], "Have you set up the AI settings in your HubSpot account?");
   const yes = (n) => Array.from({ length: 20 }, (_, i) => i < n);
-  assert.equal(readiness(yes(16)).result.id, "ready");
-  assert.equal(readiness(yes(15)).result.id, "cleanup");
-  assert.equal(readiness(yes(9)).result.id, "cleanup");
-  assert.equal(readiness(yes(8)).result.id, "audit");
-  assert.equal(readiness(yes(4)).weakest.yes, 0);
-  assert.equal(readiness(yes(4)).areas[0].yes, 4);
+  assert.equal(readiness(yes(16)).result.id, "ready_to_pilot");
+  assert.equal(readiness(yes(15)).result.id, "clean_up_first");
+  assert.equal(readiness(yes(9)).result.id, "clean_up_first");
+  assert.equal(readiness(yes(8)).result.id, "audit_first");
+  assert.equal(readiness(yes(4)).weakest.id, "pipeline_deals");
+  assert.equal(readiness(new Array(20).fill(false)).weakest.id, "contact_data", "ties go to the earlier area");
+  const partial = new Array(20).fill(null); partial[0] = true; partial[1] = false;
+  assert.deepEqual([readiness(partial).yes, readiness(partial).answered], [1, 2], "unanswered counts as 0");
+  assert.equal(readiness(yes(3)).digits, "11100000000000000000");
+});
+
+test("vendored SEO validator matches the content-score plugin", async () => {
+  const { seoValidate } = await import("../toolkit/vendor/seo-validator.js");
+  const input = { article_markdown: "# Walkie talkie guide\n\nA nationwide walkie talkie works. [x](https://a.com/p) TBD\n\n### Skip", primary_keyword: "walkie talkie", meta_title: "Short", slug: "walkie-talkie-guide", internal_domains: ["a.com"] };
+  const out = seoValidate(input);
+  assert.equal(out.status, "fail");
+  assert.ok(out.checks.some((c) => c.id === "heading_hierarchy" && c.status === "fail"));
+  assert.ok(out.checks.some((c) => c.id === "placeholders" && c.status === "fail"));
+  const { readdirSync, existsSync: ex } = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const base = "/root/.claude/plugins/synced";
+  if (!ex(base)) return;
+  for (const d of readdirSync(base)) {
+    const script = `${base}/${d}/laire-content-score/skills/content-score/scripts/seo-validator.mjs`;
+    if (!ex(script)) continue;
+    const plugin = JSON.parse(execFileSync("node", [script], { input: JSON.stringify(input) }).toString());
+    assert.deepEqual(out, plugin);
+  }
 });

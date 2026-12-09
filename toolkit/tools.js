@@ -1,4 +1,5 @@
 // The tool list on the toolkit homepage. Add or edit a tool here, nothing else to change.
+// Where each tool's content comes from, and what the team has not shared yet: docs/TOOL-SOURCES.md.
 //
 // status: "live" (url opens it), "slack" (lives in Slack, url optional),
 //         "soon" (not built yet). A live or slack tool with no url shows "Link coming".
@@ -53,7 +54,7 @@ export const TOOLS = [
     photo: "maarten",
     status: "live",
     url: "ai-readiness/",
-    blurb: "Twenty yes or no questions that show how ready a HubSpot portal is for AI, with a score and a next step.",
+    blurb: "The 20 question Is Your HubSpot Ready for AI? self-check: live score, weakest area and the next step for each band.",
     tags: ["AI", "Assessment"],
     for: "team",
   },
