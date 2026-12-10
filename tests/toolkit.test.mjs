@@ -127,3 +127,62 @@ test("vendored SEO validator matches the content-score plugin", async () => {
     assert.deepEqual(out, plugin);
   }
 });
+
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { SKILLS, GROUPS, claudeLink, CLAUDE_NEW } from "../toolkit/skills.js";
+import { skillCard } from "../toolkit/skills-page.js";
+
+test("skills have unique ids, known groups and a prompt", () => {
+  const ids = SKILLS.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length);
+  const groups = new Set(GROUPS.map((g) => g.id));
+  for (const s of SKILLS) {
+    assert.ok(groups.has(s.group), s.id);
+    assert.ok(["skill", "agent"].includes(s.kind), s.id);
+    assert.ok(s.prompt.length > 40, s.id);
+    if (s.kind === "agent") assert.ok(s.owner && s.source, `${s.id} needs owner and source`);
+  }
+});
+
+test("prompts follow the house rules and fit in a link", () => {
+  for (const s of SKILLS) {
+    assert.ok(!/[–—]/.test(s.prompt + s.blurb + (s.source || "")), `${s.id} has a dash`);
+    assert.ok(!/LAIRE's/.test(s.prompt + s.blurb + (s.source || "")), `${s.id} uses LAIRE's`);
+    assert.ok(claudeLink(s.prompt).length < 8000, `${s.id} link too long`);
+  }
+});
+
+test("Run in Claude opens a new chat with the exact prompt", () => {
+  const s = SKILLS[0];
+  const href = claudeLink(s.prompt);
+  assert.ok(href.startsWith(CLAUDE_NEW));
+  assert.equal(decodeURIComponent(href.slice(CLAUDE_NEW.length)), s.prompt);
+  const html = skillCard(s);
+  assert.match(html, /Run in Claude/);
+  const got = html.match(/href="([^"]+)"/)[1].replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  assert.equal(got, href);
+});
+
+test("plugin skills named on the page exist in the LAIRE plugins", (t) => {
+  const root = "/root/.claude/plugins/synced";
+  if (!existsSync(root)) return t.skip("plugins not synced here");
+  const found = new Set();
+  for (const org of readdirSync(root)) {
+    if (!statSync(`${root}/${org}`).isDirectory()) continue;
+    for (const plugin of readdirSync(`${root}/${org}`)) {
+      const dir = `${root}/${org}/${plugin}/skills`;
+      if (existsSync(dir)) for (const sk of readdirSync(dir)) found.add(`${plugin}:${sk}`);
+    }
+  }
+  if (!found.size) return t.skip("no plugin skills found");
+  for (const s of SKILLS.filter((x) => x.kind === "skill" && x.skill.includes(":"))) assert.ok(found.has(s.skill), s.skill);
+});
+
+test("agent pages link to skills that exist", () => {
+  const ids = new Set(SKILLS.map((s) => s.id));
+  for (const f of ["agents/index.html", "slack-agents/index.html"]) {
+    const links = [...readFileSync(f, "utf8").matchAll(/skills\/#([a-z-]+)/g)].map((m) => m[1]);
+    assert.ok(links.length >= 3, f);
+    for (const id of links) assert.ok(ids.has(id), `${f} -> ${id}`);
+  }
+});

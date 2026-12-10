@@ -85,3 +85,9 @@ Accounts and sync, native iOS app, the Écho character, citations and outside re
 Toolkit cache: toolkit.laire.ai sits behind Cloudflare and browsers keep files for 4 hours. After changing
 `toolkit/toolkit.css`, `toolkit/toolkit.js` or `toolkit/tools.js`, bump the `?v=` number in `index.html`
 (css and js) and in the `tools.js` import at the top of `toolkit/toolkit.js`, or people see a stale page.
+
+## Skills page
+
+`skills/` lists every LAIRE skill and team routine from `toolkit/skills.js`.
+Run in Claude opens `https://claude.ai/new?q=<prompt>`, a new chat with the prompt
+typed in. Add a card by adding an entry to `SKILLS`.
