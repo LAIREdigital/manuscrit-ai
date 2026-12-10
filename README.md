@@ -6,7 +6,11 @@ unless the author asks and approves.
 
 Live: https://toolkit.laire.ai/manuscrit/ (the toolkit homepage is https://toolkit.laire.ai, PIN gated)
 
-Repo layout: `index.html` and `toolkit/` are the LAIRE Toolkit homepage (edit `toolkit/tools.js` to add a tool). The app lives in `manuscrit/`. Same domain, so browser data carries over. Data from the old github.io address: https://lairedigital.github.io/laire-agents/docs/manuscrit-rescue.html
+Repo layout: `index.html` and `toolkit/` are the LAIRE Toolkit homepage (edit `toolkit/tools.js` to add a tool). The app lives in `manuscrit/`. Same domain, so browser data carries over. Each tool in `toolkit/tools.js` has `for: team | clients | both`, which drives the For the team / For clients switch. `clients/` is the public client page (no PIN): it lists every tool marked `clients` or `both`.
+
+Partner wrappers: `video/` (LAIRE Video, powered by Vidyard) and `workflow-audit/` (LAIRE Workflow Audit, powered by Howly) are LAIRE branded pages around a partner product. Their settings live in `toolkit/partners.js`: the Vidyard Partner App `clientId` and library video UUIDs, and the Howly request and sample report links. Nothing secret goes there.
+
+Built tool pages, all static and browser only: `content-score/` (scan plus the seven weighted checks from the /content-score skill, logic in `toolkit/content-score.js`), `ai-readiness/` (20 question HubSpot AI self check, `toolkit/ai-readiness.js`), `agents/` (agent catalog and setup) and `slack-agents/` (briefing, huddle recap, Friday wrap, personal assistant setup prompt). Data from the old github.io address: https://lairedigital.github.io/laire-agents/docs/manuscrit-rescue.html
 
 ## What works today
 
@@ -81,3 +85,9 @@ Accounts and sync, native iOS app, the Écho character, citations and outside re
 Toolkit cache: toolkit.laire.ai sits behind Cloudflare and browsers keep files for 4 hours. After changing
 `toolkit/toolkit.css`, `toolkit/toolkit.js` or `toolkit/tools.js`, bump the `?v=` number in `index.html`
 (css and js) and in the `tools.js` import at the top of `toolkit/toolkit.js`, or people see a stale page.
+
+## Skills page
+
+`skills/` lists every LAIRE skill and team routine from `toolkit/skills.js`.
+Run in Claude opens `https://claude.ai/new?q=<prompt>`, a new chat with the prompt
+typed in. Add a card by adding an entry to `SKILLS`.

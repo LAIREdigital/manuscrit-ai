@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is Your HubSpot Ready for AI? Free Self-Check | LAIRE</title>
+  <meta name="description" content="Answer 20 yes or no questions about your HubSpot data, pipeline, workflows, permissions and team to see if your portal is ready for an AI agent.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3D3642">
+  <link rel="icon" type="image/png" href="../toolkit/img/a-mark.png">
+  <link rel="stylesheet" href="../toolkit/toolkit.css?v=202612101700">
+</head>
+<body>
+  <header class="split">
+    <div class="split-copy hero">
+      <div class="topline">
+        <a href="../"><img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE"></a>
+        <a class="btn ghost" href="../">All tools</a>
+      </div>
+      <div class="hero-body">
+        <p class="eyebrow">HubSpot AI readiness check</p>
+        <h1>Is your HubSpot ready for AI?</h1>
+        <p class="lead">Answer 20 yes or no questions about your portal. Your score updates as you go.</p>
+        <p class="small">An AI agent works from the data, deal stages and workflows already in your portal. Check five areas, four questions each, and see where to start.</p><a class="btn" href="#check">Start the check</a>
+      </div>
+    </div>
+    <div class="split-photo mark-panel" aria-hidden="true"><img src="../toolkit/img/a-mark.png" alt=""></div>
+  </header>
+
+  <main>
+    <section class="section" id="check">
+      <div class="wrap">
+        <p class="small" style="margin:0 0 28px">Answer each question yes or no. If you're not sure, mark it no.</p>
+        <div id="areas"></div>
+        <div class="verdict" id="live" style="position:sticky;bottom:16px"></div>
+      </div>
+    </section>
+    <section class="section wash" id="out" hidden>
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">What your score means</p><h2 id="band-title"></h2><p id="band-body"></p></div>
+        <div class="stats" id="bars"></div>
+        <p id="cta-line"></p>
+        <div class="row" id="cta-row"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE" style="width:110px">
+      <p>This self-check reflects your own answers. A portal audit looks at the records themselves.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { AREAS, TOTAL, score } from "../toolkit/ai-readiness.js?v=202612091400";
+    const $ = (s) => document.querySelector(s);
+    const answers = new Array(TOTAL).fill(null);
+    let n = 0;
+    $("#areas").innerHTML = AREAS.map((a) => `<div class="area"><p class="eyebrow">${a.name}</p><p class="small" style="margin:-6px 0 14px">${a.intro}</p><div class="qs">` +
+      a.questions.map((q) => { const i = n++; return `<div class="q" id="q${i}"><span>${q}</span><span class="yn">
+        <button type="button" data-i="${i}" data-v="1">Yes</button><button type="button" data-i="${i}" data-v="0">No</button></span></div>`; }).join("") +
+      `</div></div>`).join("");
+
+    function update() {
+      const s = score(answers);
+      $("#live").innerHTML = `<div class="big">${s.yes}</div><div><div class="tagline">${s.answered} of ${TOTAL} answered, ${s.yes} yes</div><p style="margin:8px 0 0">${s.answered < TOTAL ? "Your result shows once all 20 are answered." : "All answered. Your result is below."}</p></div>`;
+      if (s.answered < TOTAL) { $("#out").hidden = true; return; }
+      const b = s.result;
+      $("#band-title").textContent = `${s.yes} of ${TOTAL}: ${b.title}`;
+      $("#band-body").textContent = b.body + (b.id === "clean_up_first" ? ` Your weakest area: ${s.weakest.name}.` : ` Your lowest area: ${s.weakest.name}.`);
+      $("#bars").innerHTML = s.areas.map((a) => `<div class="stat"><b>${a.yes}/${a.of}</b><span>${a.name}</span><div class="bar"><i style="width:${(a.yes / a.of) * 100}%"></i></div></div>`).join("");
+      $("#cta-line").textContent = b.cta;
+      $("#cta-row").innerHTML = (b.ctaUrl ? `<a class="btn" href="${b.ctaUrl}" target="_blank" rel="noopener">${b.ctaText}</a>` : `<span class="pending">Guide link coming</span>`) +
+        `<button class="btn ghost-dark" id="again" type="button">Start over</button>`;
+      $("#again").onclick = () => location.reload();
+      if ($("#out").hidden) { $("#out").hidden = false; $("#out").scrollIntoView({ behavior: "smooth" }); }
+    }
+    update();
+    $("#areas").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-i]"); if (!b) return;
+      const i = Number(b.dataset.i); answers[i] = b.dataset.v === "1";
+      b.parentElement.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+      $("#q" + i).classList.add("answered"); update();
+    });
+  </script>
+
+</body>
+</html>

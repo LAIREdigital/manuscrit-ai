@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAIRE Video</title>
+  <meta name="description" content="Record, send and track videos under the LAIRE name.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3D3642">
+  <link rel="icon" type="image/png" href="../toolkit/img/a-mark.png">
+  <link rel="stylesheet" href="../toolkit/toolkit.css?v=202612091200">
+</head>
+<body>
+  <header class="split">
+    <div class="split-copy hero">
+      <div class="topline">
+        <a href="../"><img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE"></a>
+        <a class="btn ghost" href="../clients/">All tools</a>
+      </div>
+      <div class="hero-body">
+        <p class="eyebrow">LAIRE Video</p>
+        <h1>Say it on video. See who watched.</h1>
+        <p class="lead">Record a quick video for a prospect or client, send it, and see every view on the HubSpot contact.</p>
+        <p class="small">Powered by Vidyard.</p>
+        <a class="btn" href="#record">Record a video</a>
+      </div>
+    </div>
+    <div class="split-photo mark-panel" aria-hidden="true"><img src="../toolkit/img/a-mark.png" alt=""></div>
+  </header>
+
+  <main>
+    <section class="section" id="record">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Record</p>
+          <h2>Record and send</h2>
+          <p>Sign in with your Vidyard login the first time. Camera works in every browser. Screen recording needs Chrome with the Vidyard extension.</p>
+        </div>
+        <div id="recorder" class="panel"></div>
+      </div>
+    </section>
+
+    <section class="section wash" id="library">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Watch</p>
+          <h2>LAIRE video library</h2>
+        </div>
+        <div id="videos" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>From record to HubSpot</h2>
+        </div>
+        <ol class="steps">
+          <li class="step"><span class="num">01</span><span>Record your camera, your screen, or both.</span></li>
+          <li class="step"><span class="num">02</span><span>Send the link in email or paste it in a HubSpot sequence.</span></li>
+          <li class="step"><span class="num">03</span><span>Views and form fills show up on the contact timeline.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE" style="width:110px">
+      <p>Videos are hosted by Vidyard. Vidyard keeps its own sign-in.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { VIDYARD, vidyardEmbed } from "../toolkit/partners.js?v=202612091200";
+
+    const rec = document.getElementById("recorder");
+    if (VIDYARD.clientId) {
+      const s = document.createElement("script");
+      s.src = "https://app.vidyard.com/v1/embed.js";
+      s.onload = () => window.Vidyard.goVideo.createLibrary(rec, { clientId: VIDYARD.clientId });
+      document.head.appendChild(s);
+    } else {
+      rec.innerHTML = `<p class="pending">Recorder is being set up. LAIRE is registering toolkit.laire.ai with Vidyard.</p>`;
+    }
+
+    const box = document.getElementById("videos");
+    const cards = VIDYARD.videos.map((v) => {
+      const embed = vidyardEmbed(v);
+      if (!embed) return "";
+      const t = String(v.title || "").replace(/[&<>"']/g, "");
+      return `<article class="tool video">${embed}<h3>${t}</h3></article>`;
+    }).join("");
+    box.innerHTML = cards || `<p class="empty">No videos yet.</p>`;
+    if (cards) {
+      const p = document.createElement("script");
+      p.src = "https://play.vidyard.com/embed/v4.js";
+      p.async = true;
+      document.head.appendChild(p);
+    }
+  </script>
+</body>
+</html>

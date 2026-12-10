@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAIRE Workflow Audit</title>
+  <meta name="description" content="A LAIRE audit of every HubSpot workflow in your portal.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3D3642">
+  <link rel="icon" type="image/png" href="../toolkit/img/a-mark.png">
+  <link rel="stylesheet" href="../toolkit/toolkit.css?v=202612091200">
+</head>
+<body>
+  <header class="split">
+    <div class="split-copy hero">
+      <div class="topline">
+        <a href="../"><img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE"></a>
+        <a class="btn ghost" href="../clients/">All tools</a>
+      </div>
+      <div class="hero-body">
+        <p class="eyebrow">LAIRE Workflow Audit</p>
+        <h1>Know what every HubSpot workflow does before you change one.</h1>
+        <p class="lead">We map every workflow in your portal, score its health, and hand you a LAIRE report with the fixes in order.</p>
+        <p class="small">Powered by Howly. Read only: nothing in your portal changes.</p>
+        <div id="cta"></div>
+      </div>
+    </div>
+    <div class="split-photo mark-panel" aria-hidden="true"><img src="../toolkit/img/a-mark.png" alt=""></div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What you get</p>
+          <h2>The audit report</h2>
+        </div>
+        <div class="grid">
+          <article class="tool"><h3>Workflow map</h3><p class="blurb">Every workflow and how they connect: enrollment chains, list triggers and property triggers on one canvas.</p></article>
+          <article class="tool"><h3>Health score</h3><p class="blurb">A portal score from 0 to 100, with stale, orphaned, empty and duplicate workflows flagged.</p></article>
+          <article class="tool"><h3>Change safety</h3><p class="blurb">See what a property feeds upstream and downstream before anyone edits it.</p></article>
+          <article class="tool"><h3>Fix list</h3><p class="blurb">LAIRE ranks the findings and tells you what to fix first and why.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps</h2>
+        </div>
+        <ol class="steps">
+          <li class="step"><span class="num">01</span><span>You approve read only access to your HubSpot portal. Needs Professional or Enterprise.</span></li>
+          <li class="step"><span class="num">02</span><span>LAIRE runs the audit and reviews every finding.</span></li>
+          <li class="step"><span class="num">03</span><span>We walk you through the report and the fix plan.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <img class="logo" src="../toolkit/img/laire-logo-boxed-white.png" alt="LAIRE" style="width:110px">
+      <p>Audit data comes from your portal through Howly, a HubSpot Marketplace app.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { HOWLY, safeLink } from "../toolkit/partners.js?v=202612091200";
+    const req = safeLink(HOWLY.requestUrl);
+    const sample = safeLink(HOWLY.sampleReportUrl);
+    document.getElementById("cta").innerHTML =
+      (req ? `<a class="btn" href="${req}">Request an audit</a>` : `<p class="pending">Request link coming</p>`) +
+      (sample ? ` <a class="btn ghost" href="${sample}" target="_blank" rel="noopener">See a sample report</a>` : "");
+  </script>
+</body>
+</html>
