@@ -34,7 +34,7 @@ export const TOOLS = [
     owner: "LAIRE team",
     status: "live",
     url: "workspace/",
-    blurb: "Our project tool and client portal: List, Board, Calendar and Timeline views, client sign in to comment and approve. Try the demo.",
+    blurb: "Our project tool and client portal: List, Board, Calendar and Timeline views, client sign in to comment and approve. Live now, team PIN from Sam.",
     tags: ["Operations", "Client portal"],
     for: "team",
   },

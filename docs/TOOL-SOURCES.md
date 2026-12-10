@@ -11,7 +11,7 @@ Master list of everything the team runs with Claude: the
 | --- | --- | --- | --- |
 | Manuscrit.AI | `manuscrit/` | This repo | None |
 | ICP Qualifier | laire-agents site | `LAIREdigital/laire-agents`: `icp-qualifier/prompts/system.md`, `docs/scorer.js`, `docs/hubspot/icp-qualifier-agent.md` | None |
-| LAIRE Workspace | `workspace/` | `LAIREdigital/laire-workspace`: README (what we set out to build) and its demo build (`scripts/build-demo.mjs`), copied as `workspace/demo.html` | **Deployed web app URL.** The real app is not deployed, so the page runs the demo on sample data |
+| LAIRE Workspace | `workspace/` | `LAIREdigital/laire-workspace`: README (what we set out to build) and its demo build (`scripts/build-demo.mjs`), copied as `workspace/demo.html` | None. Live web app deployed Dec 10 (version 2), team PIN set; demo kept for trying it |
 | Skills and Prompts | `skills/` | laire-content, laire-sales, laire-reporting and laire-content-score plugin skills. Team routine prompts rebuilt from their real Slack posts (see below) | Owners' own routine prompts, to swap in for the rebuilt ones |
 | Content Scoring Tool | `content-score/` | laire-content-score plugin: `skills/content-score/SKILL.md` (dimensions, weights, bands, dealbreakers, HOLD under 60, Voice bands); `scripts/seo-validator.mjs` (vendored as `toolkit/vendor/seo-validator.js`, unchanged logic); laire-content `shared/house-style.md` (AI tells) | The skill's visual scorecard (`assets/scorecard-template.html`) needs Claude to fill it, so the page links to the skill instead. Inventory owner is TBD (Paola built it per Slack) |
 | AI Readiness Self Check | `ai-readiness/` | Drive: "DRAFT \| Is Your HubSpot Ready for AI? Self-Check" v1. Questions, area intros, bands, band copy, CTAs and scoring rules word for word | **Guide landing page URL** for the 9 to 15 band (doc says `[LINK: guide LP]`). The HubSpot form, the four `ai_readiness_*` properties, workflow and emails in the doc's build spec are not built |
@@ -29,7 +29,7 @@ Master list of everything the team runs with Claude: the
 - Kelsey: Friday wrap prompt, weekly client wrap-up prompt
 - Chris: client call prep and debrief prompt
 - April: full time tracking prompt, where it lands, time zone
-- Sam or Maarten: 2027 guide landing page URL, LAIRE Workspace deployment
+- Sam or Maarten: 2027 guide landing page URL
 
 ## Rebuilt routine prompts
 
